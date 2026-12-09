@@ -1,0 +1,37 @@
+name: Test Self-Hosted Runner
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test-runner:
+    name: Verify Installed Tools
+    runs-on: self-hosted
+
+    steps:
+      - name: Check Runner Information
+        run: |
+          hostname
+          whoami
+          uname -a
+
+      - name: Check Terraform Version
+        run: terraform version
+
+      - name: Check Google Cloud SDK Version
+        run: gcloud version
+
+      - name: Check Git Version
+        run: git --version
+
+      - name: Check Python Version
+        run: python3 --version
+
+      - name: Check jq Version
+        run: jq --version
+
+      - name: Check Available Disk Space
+        run: df -h
+
+      - name: Test Completed
+        run: echo "All runner tools verified successfully!"
